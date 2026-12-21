@@ -1,6 +1,6 @@
 /**
  * Atendente automático para conversas privadas.
- * Personalize as mensagens e palavras-chave em database/customer-service.json.
+ * Personalize mensagens e palavras-chave em database/customer-service.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +13,7 @@ export const DEFAULT_CUSTOMER_SERVICE_CONFIG = {
   enabled: true,
   storeName: "Nossa Sorveteria",
   fallbackMessage:
-    "Não entendi sua mensagem. 😊 Você pode escrever *cardápio*, *sabores*, *preços*, *entrega* ou *horário*. Para pedir ajuda, escreva *atendente*.",
+    "Não entendi sua mensagem. 😊 Escreva *cardápio*, *sabores*, *preços*, *entrega* ou *horário*. Para pedir ajuda, escreva *atendente*.",
   rules: [
     {
       enabled: true,
@@ -21,7 +21,7 @@ export const DEFAULT_CUSTOMER_SERVICE_CONFIG = {
       match: "contains",
       keywords: ["cardápio", "cardapio", "menu"],
       response:
-        "🍨 Este é nosso cardápio: [COLOQUE AQUI O LINK OU A LISTA DE PRODUTOS].\\n\\nO que você gostaria de pedir?",
+        "🍨 Este é nosso cardápio: [COLOQUE AQUI O LINK OU A LISTA DE PRODUTOS].\n\nO que você gostaria de pedir?",
     },
     {
       enabled: true,
@@ -61,7 +61,7 @@ export const DEFAULT_CUSTOMER_SERVICE_CONFIG = {
       match: "contains",
       keywords: ["atendente", "humano", "pessoa", "falar com alguém", "falar com alguem"],
       response:
-        "Claro! 😊 Para falar com nossa equipe: [EDITE AQUI O TELEFONE OU O HORÁRIO DO ATENDIMENTO HUMANO].",
+        "Claro! 😊 Para falar com nossa equipe: [EDITE AQUI O TELEFONE OU HORÁRIO DO ATENDIMENTO HUMANO].",
     },
     {
       enabled: true,
@@ -69,7 +69,7 @@ export const DEFAULT_CUSTOMER_SERVICE_CONFIG = {
       match: "contains",
       keywords: ["oi", "olá", "ola", "bom dia", "boa tarde", "boa noite", "tudo bem"],
       response:
-        "Olá, {nome}! 🍦 Seja bem-vindo(a) à {loja}. Como podemos ajudar?\\n\\nEscreva *cardápio* para conhecer nossos produtos.",
+        "Olá, {nome}! 🍦 Seja bem-vindo(a) à {loja}. Como podemos ajudar?\n\nEscreva *cardápio* para conhecer nossos produtos.",
     },
   ],
 };
@@ -78,9 +78,9 @@ export function normalizeCustomerText(value) {
   return String(value ?? "")
     .toLocaleLowerCase("pt-BR")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -94,6 +94,7 @@ function renderTemplate(template, customerName, storeName) {
     .replaceAll("{loja}", storeName || "Nossa Sorveteria");
 }
 
+/** Função pura exportada para validar as regras de resposta com testes. */
 export function findCustomerAutoReply(config, messageText, customerName = "") {
   const normalizedMessage = normalizeCustomerText(messageText);
   if (!normalizedMessage) return null;
@@ -127,7 +128,7 @@ function loadCustomerServiceConfig() {
   if (!fs.existsSync(CONFIG_PATH)) {
     fs.writeFileSync(
       CONFIG_PATH,
-      JSON.stringify(DEFAULT_CUSTOMER_SERVICE_CONFIG, null, 2) + "\\n",
+      JSON.stringify(DEFAULT_CUSTOMER_SERVICE_CONFIG, null, 2) + "\n",
       "utf8",
     );
   }
