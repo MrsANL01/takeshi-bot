@@ -1,55 +1,98 @@
 {
   "enabled": true,
-  "storeName": "Nossa Sorveteria",
+  "storeName": "Estação do Sabor",
   "fallbackMessage": "Não entendi sua mensagem. 😊 Escreva *cardápio*, *sabores*, *preços*, *entrega* ou *horário*. Para pedir ajuda, escreva *atendente*.",
   "rules": [
     {
       "enabled": true,
       "name": "Cardápio",
       "match": "contains",
-      "keywords": ["cardápio", "cardapio", "menu"],
+      "keywords": [
+        "cardápio",
+        "cardapio",
+        "menu"
+      ],
       "response": "🍨 Este é nosso cardápio: [COLOQUE AQUI O LINK OU A LISTA DE PRODUTOS].\n\nO que você gostaria de pedir?"
     },
     {
       "enabled": true,
       "name": "Sabores",
       "match": "contains",
-      "keywords": ["sabores", "sabor"],
+      "keywords": [
+        "sabores",
+        "sabor"
+      ],
       "response": "😋 Nossos sabores disponíveis são: [EDITE AQUI A LISTA DE SABORES]."
     },
     {
       "enabled": true,
       "name": "Preços",
       "match": "contains",
-      "keywords": ["preço", "precos", "preços", "valor", "valores", "quanto custa"],
+      "keywords": [
+        "preço",
+        "precos",
+        "preços",
+        "valor",
+        "valores",
+        "quanto custa"
+      ],
       "response": "💰 Nossos preços são: [EDITE AQUI OS PREÇOS E TAMANHOS]."
     },
     {
       "enabled": true,
       "name": "Entrega",
       "match": "contains",
-      "keywords": ["entrega", "delivery", "taxa", "frete", "retirada", "buscar"],
+      "keywords": [
+        "entrega",
+        "delivery",
+        "taxa",
+        "frete",
+        "retirada",
+        "buscar"
+      ],
       "response": "🛵 Entregamos em: [EDITE AQUI OS BAIRROS, TAXAS E OPÇÕES DE RETIRADA]."
     },
     {
       "enabled": true,
       "name": "Horário",
       "match": "contains",
-      "keywords": ["horário", "horario", "funcionamento", "abre", "aberto", "fecha", "fechado"],
+      "keywords": [
+        "horário",
+        "horario",
+        "funcionamento",
+        "abre",
+        "aberto",
+        "fecha",
+        "fechado"
+      ],
       "response": "🕒 Nosso horário de funcionamento é: [EDITE AQUI OS DIAS E HORÁRIOS]."
     },
     {
       "enabled": true,
       "name": "Atendente humano",
       "match": "contains",
-      "keywords": ["atendente", "humano", "pessoa", "falar com alguém", "falar com alguem"],
+      "keywords": [
+        "atendente",
+        "humano",
+        "pessoa",
+        "falar com alguém",
+        "falar com alguem"
+      ],
       "response": "Claro! 😊 Para falar com nossa equipe: [EDITE AQUI O TELEFONE OU O HORÁRIO DO ATENDIMENTO HUMANO]."
     },
     {
       "enabled": true,
       "name": "Saudação",
       "match": "contains",
-      "keywords": ["oi", "olá", "ola", "bom dia", "boa tarde", "boa noite", "tudo bem"],
+      "keywords": [
+        "oi",
+        "olá",
+        "ola",
+        "bom dia",
+        "boa tarde",
+        "boa noite",
+        "tudo bem"
+      ],
       "response": "Olá, {nome}! 🍦 Seja bem-vindo(a) à {loja}. Como podemos ajudar?\n\nEscreva *cardápio* para conhecer nossos produtos."
     }
   ]
