@@ -48,48 +48,34 @@ export function installConsoleNoiseFilter() {
 }
 
 export function sayLog(message) {
-  console.log("\x1b[36m[TAKESHI BOT | TALK]\x1b[0m", message);
+  console.log("\x1b[36m[ESTAÇÃO DO SABOR | TALK]\x1b[0m", message);
 }
 
 export function inputLog(message) {
-  console.log("\x1b[30m[TAKESHI BOT | INPUT]\x1b[0m", message);
+  console.log("\x1b[30m[ESTAÇÃO DO SABOR | INPUT]\x1b[0m", message);
 }
 
 export function infoLog(message) {
-  console.log("\x1b[34m[TAKESHI BOT | INFO]\x1b[0m", message);
+  console.log("\x1b[34m[ESTAÇÃO DO SABOR | INFO]\x1b[0m", message);
 }
 
 export function successLog(message) {
-  console.log("\x1b[32m[TAKESHI BOT | SUCCESS]\x1b[0m", message);
+  console.log("\x1b[32m[ESTAÇÃO DO SABOR | SUCCESS]\x1b[0m", message);
 }
 
 // Os detalhes (ex.: o erro) saem junto: é onde fica o código, como o output.statusCode da Baileys.
 export function errorLog(message, ...details) {
-  console.log("\x1b[31m[TAKESHI BOT | ERROR]\x1b[0m", message, ...details);
+  console.log("\x1b[31m[ESTAÇÃO DO SABOR | ERROR]\x1b[0m", message, ...details);
 }
 
 export function warningLog(message) {
-  console.log("\x1b[33m[TAKESHI BOT | WARNING]\x1b[0m", message);
+  console.log("\x1b[33m[ESTAÇÃO DO SABOR | WARNING]\x1b[0m", message);
 }
 
-const BANNER_ART = [
-  "░▀█▀░█▀█░█░█░█▀▀░█▀▀░█░█░▀█▀░░█▀▄░█▀█░▀█▀",
-  "░░█░░█▀█░█▀▄░█▀▀░▀▀█░█▀█░░█░░░█▀▄░█░█░░█░",
-  "░░▀░░▀░▀░▀░▀░▀▀▀░▀▀▀░▀░▀░▀▀▀░░▀▀░░▀▀▀░░▀░",
-];
-
-const BANNER_MIN_WIDTH = 48;
-
 export function bannerLog() {
-  const subtitle = chalk.gray("🤖 Bot de WhatsApp multifunções");
+  const title = bannerGradient("🍦 ESTAÇÃO DO SABOR");
+  const subtitle = chalk.gray("Atendimento e pedidos pelo WhatsApp");
   const version = chalk.gray("Versão ") + chalk.white.bold(pkg.version);
 
-  if (getTerminalWidth() < BANNER_MIN_WIDTH) {
-    console.log(bannerGradient("🤖 TAKESHI BOT"));
-    console.log(`${subtitle}\n${version}\n`);
-    return;
-  }
-
-  const art = BANNER_ART.map((line) => bannerGradient(line)).join("\n");
-  console.log(`${art}\n\n${subtitle}  ${chalk.gray("•")}  ${version}\n`);
+  console.log(`${title}\n${subtitle}  ${chalk.gray("•")}  ${version}\n`);
 }
