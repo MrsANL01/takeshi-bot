@@ -21,6 +21,7 @@ import { handleAfkReferences } from "./afkHandler.js";
 import { handleLeveling } from "./levelingHandler.js";
 import { customMiddleware } from "./customMiddleware.js";
 import { messageHandler } from "./messageHandler.js";
+import { handlePrivateCustomerMessage } from "../services/privateCustomerService.js";
 
 export async function onMessage({ socket, event, startProcess }) {
   if (!event) {
@@ -38,9 +39,13 @@ export async function onMessage({ socket, event, startProcess }) {
   }
 
   try {
-    if (!webMessage?.key?.remoteJid?.endsWith("@g.us")) {
+    const remoteJid = webMessage?.key?.remoteJid;
+
+    if (!remoteJid) {
       return;
     }
+
+    const isGroup = remoteJid.endsWith("@g.us");
 
     const timestamp = Number(
       webMessage.messageTimestamp?.toNumber?.() ??
@@ -49,12 +54,13 @@ export async function onMessage({ socket, event, startProcess }) {
         0,
     );
 
-    // Registra o envelope (id -> autor/estado) de TODA mensagem de grupo,
-    // para corroborar marcações de pagamento e impedir forja (banir inocente).
-    recordMessageEnvelope(webMessage, hasPaymentMessage(webMessage));
+    // O fluxo antifraude e o tratamento de mídia continuam exclusivos dos grupos.
+    if (isGroup) {
+      recordMessageEnvelope(webMessage, hasPaymentMessage(webMessage));
 
-    if (webMessage?.message) {
-      messageHandler(socket, webMessage);
+      if (webMessage?.message) {
+        messageHandler(socket, webMessage);
+      }
     }
 
     if (isAtLeastMinutesInPast(timestamp)) {
@@ -62,8 +68,9 @@ export async function onMessage({ socket, event, startProcess }) {
     }
 
     if (
+      isGroup &&
       checkIfMemberIsMuted(
-        webMessage?.key?.remoteJid,
+        remoteJid,
         webMessage?.key?.participant?.replace(/:[0-9][0-9]|:[0-9]/g, ""),
       )
     ) {
@@ -99,6 +106,12 @@ export async function onMessage({ socket, event, startProcess }) {
       type: "message",
       commonFunctions,
     });
+
+    // Conversas privadas são atendidas separadamente; os comandos de grupo não mudam.
+    if (!isGroup) {
+      await handlePrivateCustomerMessage({ webMessage, commonFunctions });
+      return;
+    }
 
     await handleAfkReferences({ webMessage, commonFunctions });
 
