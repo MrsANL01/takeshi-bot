@@ -11,7 +11,7 @@ const CONFIG_PATH = path.join(DATABASE_DIR, "customer-service.json");
 
 export const DEFAULT_CUSTOMER_SERVICE_CONFIG = {
   enabled: true,
-  storeName: "Nossa Sorveteria",
+  storeName: "Estação do Sabor",
   fallbackMessage:
     "Não entendi sua mensagem. 😊 Escreva *cardápio*, *sabores*, *preços*, *entrega* ou *horário*. Para pedir ajuda, escreva *atendente*.",
   rules: [
@@ -91,7 +91,7 @@ function containsWholePhrase(message, phrase) {
 function renderTemplate(template, customerName, storeName) {
   return String(template)
     .replaceAll("{nome}", customerName || "tudo bem")
-    .replaceAll("{loja}", storeName || "Nossa Sorveteria");
+    .replaceAll("{loja}", storeName || "Estação do Sabor");
 }
 
 /** Função pura exportada para validar as regras de resposta com testes. */
